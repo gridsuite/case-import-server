@@ -28,8 +28,9 @@ class NotificationService {
         this.caseImportPublisher = caseImportPublisher;
     }
 
-    void emitCaseImported(UUID caseUuid, String caseOrigin) {
+    void emitCaseImported(UUID caseUuid, String caseName, String caseOrigin) {
         Message<UUID> message = MessageBuilder.withPayload(caseUuid)
+                .setHeader("caseName", caseName)
                 .setHeader("caseOrigin", caseOrigin)
                 .build();
         LOGGER.debug("Sending message: {}", message);

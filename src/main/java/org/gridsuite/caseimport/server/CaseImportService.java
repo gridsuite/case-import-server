@@ -66,7 +66,7 @@ class CaseImportService {
         importedCase.setCaseName(caseElementAttributes.getElementName());
         importedCase.setCaseUuid(caseElementAttributes.getElementUuid());
         importedCase.setParentDirectory(targetDirectory);
-        notificationService.emitCaseImported(caseUuid, caseOrigin);
+        notificationService.emitCaseImported(caseUuid, computedCaseName, caseOrigin);
         return importedCase;
     }
 }

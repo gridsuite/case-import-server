@@ -102,9 +102,10 @@ class CaseImportTest {
         assertNull(outputDestination.receive(100, "caseimport.imported"));
     }
 
-    private void assertCaseImportedNotification(String caseOrigin) throws Exception {
+    private void assertCaseImportedNotification(String caseName, String caseOrigin) throws Exception {
         Message<byte[]> notification = outputDestination.receive(1000, "caseimport.imported");
         assertNotNull(notification);
+        assertEquals(caseName, notification.getHeaders().get("caseName"));
         assertEquals(caseOrigin, notification.getHeaders().get("caseOrigin"));
         JsonNode payload = objectMapper.readTree(notification.getPayload());
         assertEquals(CASE_UUID, payload.asText());
@@ -128,7 +129,7 @@ class CaseImportTest {
                     )
                     .andExpect(status().isCreated());
         }
-        assertCaseImportedNotification("default");
+        assertCaseImportedNotification(TEST_CASE_NAME, "default");
     }
 
     @Test
@@ -210,7 +211,7 @@ class CaseImportTest {
                             jsonPath("caseName").value(caseName),
                             jsonPath("parentDirectory").value(CASE_ORIGIN_1_DIRECTORY));
         }
-        assertCaseImportedNotification(CASE_ORIGIN_1);
+        assertCaseImportedNotification(caseName, CASE_ORIGIN_1);
     }
 
     @Test
@@ -230,6 +231,6 @@ class CaseImportTest {
                             jsonPath("caseName").value(TEST_CASE_NAME),
                             jsonPath("parentDirectory").value(CASE_ORIGIN_1_DIRECTORY));
         }
-        assertCaseImportedNotification(CASE_ORIGIN_1);
+        assertCaseImportedNotification(TEST_CASE_NAME, CASE_ORIGIN_1);
     }
 }
